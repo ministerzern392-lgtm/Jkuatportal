@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | JKUAT</title>
+    <style>
+        :root { --jkuat-green: #2e7d32; --jkuat-red: #d32f2f; --white: #ffffff; --grey: #f4f4f4;}
+        body { font-family: 'Segoe UI', Helvetica, sans-serif; margin: 0; background: var(--grey); color: #333; }
+        
+        /* Pre-login Welcome Screen */
+        #welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url('jkuat_gate.png');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000; transition: opacity 0.5s ease-out;
+        }
+        .motto-text {
+            color: var(--white); font-size: 32px; font-weight: 800; text-transform: uppercase;
+            text-align: center; text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            margin-bottom: 40px; padding: 0 20px;
+        }
+        .enter-btn {
+            padding: 15px 45px; background-color: var(--jkuat-green); color: var(--white);
+            border: none; border-radius: 30px; font-weight: bold; font-size: 18px;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        /* Login Page */
+        #login-page { 
+            display: none; justify-content: center; align-items: center; 
+            height: 100vh; background: #2c3e50;
+        }
+        .login-box { 
+            background: var(--white); padding: 40px 30px; border-radius: 15px; 
+            width: 85%; max-width: 350px; text-align: center; 
+        }
+        .login-box h2 { color: var(--jkuat-green); margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 10px;}
+        input { width: 100%; padding: 14px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .signin-btn { width: 100%; padding: 14px; background: var(--jkuat-green); color: var(--white); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        /* Dashboard & Navigation */
+        #portal-content { display: none; }
+        nav { 
+            background: var(--white); padding: 10px 20px; 
+            border-bottom: 3px solid var(--jkuat-green); 
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .nav-logo { height: 50px; width: auto; } /* Adjusts the logo size */
+        
+        .container { padding: 20px; max-width: 1100px; margin: auto; }
+        .profile-card { 
+            background: var(--white); padding: 20px; border-radius: 10px; 
+            border-left: 8px solid var(--jkuat-red); box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        .balance-card { 
+            background: #e8f5e9; padding: 15px; border-radius: 8px; 
+            border: 1px solid #a5d6a7; color: #1b5e20; margin-top: 15px;
+        }
+        .balance-value { font-size: 22px; font-weight: 800; display: block; }
+
+        /* Fees Table */
+        .table-container { 
+            background: var(--white); padding: 15px; border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); overflow-x: auto; 
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th { background: #f8f9fa; padding: 15px; text-align: left; border-bottom: 2px solid #eee; font-size: 12px; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid #f1f1f1; font-size: 14px; }
+        .credit-text { color: #2e7d32; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="motto-text">TECHNOLOGY FOR DEVELOPMENT</div>
+        <button class="enter-btn" onclick="showLogin()">Go to Portal</button>
+    </div>
+
+    <div id="login-page">
+        <div class="login-box">
+            <h2>STUDENT LOGIN</h2>
+            <input type="text" id="username" placeholder="Username (Reg No)">
+            <input type="password" id="password" placeholder="Password">
+            <button class="signin-btn" onclick="handleLogin()">SIGN IN</button>
+            <div id="error-msg" style="color:red; font-size:12px; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <div id="portal-content">
+        <nav>
+            <img src="jkuat_logo.png" alt="JKUAT Logo" class="nav-logo">
+            <div style="text-align: right;">
+                <span style="display: block; font-size: 10px; color: #666;">STUDENT PORTAL</span>
+                <span style="color: var(--jkuat-green); font-size: 14px;">Robert Nthale</span>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="profile-card">
+                <h3 style="margin-top: 0;">Student Credentials</h3>
+                <p style="margin: 5px 0;"><strong>Name:</strong> Kalondu Robert Nthale</p>
+                <p style="margin: 5px 0;"><strong>Reg No:</strong> HSM102-0499/2025</p>
+                <p style="margin: 5px 0;"><strong>Program:</strong> Diploma in Clinical Medicine</p>
+                
+                <div class="balance-card">
+                    <span style="font-size: 13px;">OUTSTANDING BALANCE</span>
+                    <span class="balance-value">KES 51,326.00</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 style="margin-top: 0; color: var(--jkuat-green);">Fee Statement (Paid)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Ref No</th>
+                            <th>Description</th>
+                            <th>Credit (KES)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>02/09/2025</td><td>1183650</td><td>JKUAT ADP- RCB Nairobi</td><td class="credit-text">20,000</td></tr>
+                        <tr><td>2</td><td>02/02/2026</td><td>1222211</td><td>JKUAT ADP- RCB Nairobi</td><td class="credit-text">25,000</td></tr>
+                        <tr><td>3</td><td>24/02/2026</td><td>K333298</td><td>Kilome cdf- 011859 REC NO 1214885</td><td class="credit-text">6,000</td></tr>
+                        <tr><td>4</td><td>26/03/2026</td><td>1203148</td><td>JKUAT ADP- RCB Nairobi</td><td class="credit-text">26,000</td></tr>
+                        <tr><td>5</td><td>07/04/2026</td><td>1325432</td><td>JKUAT ADP- RCB Nairobi</td><td class="credit-text">12,000</td></tr>
+                        <tr><td>6</td><td>15/04/2026</td><td>2143176</td><td>JKUAT ADP- RCB Nairobi</td><td class="credit-text">15,000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLogin() {
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.display = 'none';
+                document.getElementById('login-page').style.display = 'flex';
+            }, 500);
+        }
+
+        function handleLogin() {
+            const userIn = document.getElementById('username').value;
+            const passIn = document.getElementById('password').value;
+            if (userIn === "HSM102-0499/2025" && passIn === "Janet") {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('portal-content').style.display = 'block';
+            } else {
+                document.getElementById('error-msg').innerText = "Invalid credentials.";
+            }
+        }
+    </script>
+</body>
+</html>
